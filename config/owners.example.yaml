@@ -1,0 +1,156 @@
+# Example owners.yaml for notes2tickets
+#
+# Copy this file to .notes2tickets/owners.yaml (project root)
+# or ~/.notes2tickets/owners.yaml (user level).
+#
+# This file maps nicknames/aliases to canonical identifiers
+# usable by the backends (Linear, GitHub Issues, Jira).
+#
+# IMPORTANT: this file may contain emails and handles.
+# Add to .gitignore unless your team agrees to share.
+
+owners:
+  # --- English-speaking team member with multiple handles ---
+  alice:
+    email: alice@company.com
+    display: Alice Chen
+    linear: alice.chen          # Linear handle
+    github: alice-chen          # GitHub username
+    jira_account_id: ~          # will be populated after first Jira lookup
+    aliases:
+      - "@alice"
+      - "Alice Chen"
+      - "A. Chen"
+      - "alice c"
+
+  # --- Another EN name, minimal config ---
+  bob:
+    email: bob@company.com
+    display: Bob Smith
+    github: bsmith
+    # Linear / Jira IDs will be looked up when needed
+
+  # --- Chinese name with pinyin and nickname aliases ---
+  wang_xiaoming:
+    email: wang.xiaoming@company.com
+    display: 王小明
+    linear: xiaoming
+    github: wang-xm
+    aliases:
+      - "小王"
+      - "王小明"
+      - "Wang Xiaoming"
+      - "wang xiaoming"
+      - "xiaoming"
+      - "wangxm"
+
+  # --- Senior member, "老张" nickname ---
+  zhang_lei:
+    email: zhang.lei@company.com
+    display: 张磊
+    linear: zhanglei
+    github: zhang-lei
+    aliases:
+      - "老张"
+      - "张磊"
+      - "Zhang Lei"
+      - "zhanglei"
+
+  # --- Exec addressed with title ---
+  wang_zong:
+    email: wang.jian@company.com
+    display: 王建（CTO）
+    linear: wangjian
+    aliases:
+      - "王总"
+      - "王建"
+      - "Wang Jian"
+      - "@wangjian"
+
+# --- Role mappings (for "ops", "qa", "security" style mentions) ---
+# Role-based assignments let action items target a team rather
+# than a specific person. Useful when notes say "QA to verify"
+# without naming who on QA.
+
+roles:
+  qa:
+    display: "QA Team"
+    linear_team_id: ~           # populate with Linear team UUID if known
+    github_team: "company/qa"    # GitHub team slug
+    aliases:
+      - "QA"
+      - "qa team"
+      - "QA team"
+      - "测试"
+      - "测试团队"
+      - "测试同学"
+
+  ops:
+    display: "Ops / SRE"
+    linear_team_id: ~
+    github_team: "company/ops"
+    aliases:
+      - "ops"
+      - "SRE"
+      - "运维"
+      - "运维同学"
+      - "operations"
+
+  security:
+    display: "Security Team"
+    linear_team_id: ~
+    github_team: "company/security"
+    aliases:
+      - "security"
+      - "sec team"
+      - "安全"
+      - "安全团队"
+
+  legal:
+    display: "Legal"
+    aliases:
+      - "legal"
+      - "法务"
+      - "法律"
+      - "合规"
+
+# --- Backend-specific team routing (optional) ---
+# If action items should be routed to specific teams/projects
+# based on keywords in the action description.
+
+backend_routing:
+  # For Linear: team_id to assign when keyword matches
+  linear:
+    team_id_aliases:
+      backend: "team-backend-123"
+      frontend: "team-frontend-456"
+      infra: "team-infra-789"
+      data: "team-data-abc"
+
+  # For GitHub: repo to create in
+  github:
+    repo_aliases:
+      backend: "company/backend"
+      frontend: "company/frontend"
+      infra: "company/infra"
+
+  # For Jira: project key
+  jira:
+    project_aliases:
+      backend: "BKND"
+      frontend: "FE"
+      infra: "INFRA"
+      data: "DATA"
+
+# --- Advanced: per-owner overrides for backend routing ---
+# e.g., Alice works on backend, so actions assigned to her
+# default to the backend team/repo/project.
+
+owner_defaults:
+  alice:
+    linear_team: backend
+    github_repo: backend
+    jira_project: BKND
+  wang_xiaoming:
+    linear_team: data
+    jira_project: DATA

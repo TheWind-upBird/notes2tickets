@@ -1,0 +1,16 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*~
+
+# Local skill state (created at runtime by installers / usage)
+*.bak.*
+.notes2tickets/owners.yaml
+.notes2tickets/config.yaml
+.notes2tickets/history.log
+.name-doctor.yaml
